@@ -4,7 +4,8 @@
   --panel: #0d1013;
   --line: #282d33;
   --text: #f4f4f1;
-  --muted: #a5abb1
+  --muted: #a5abb1;
+  --link: #1a73e8;
 }
 
 * {
@@ -116,6 +117,13 @@ nav a.active {
   padding: 24px 0px;
 }
 
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  border: 2px solid var(--red);
+  border-radius: 8px;
+  padding: 10px;
+}
 
 .hero>img {
   position: absolute;
@@ -560,7 +568,7 @@ footer {
   justify-content: space-between;
   align-items: center;
   padding: 12px 0;
-  border-bottom: 1px dashed #e2e8f0;
+  column-gap: 100px;
 }
 
 .item-name {
@@ -592,6 +600,165 @@ footer {
   margin-top: 20px;
 }
 
+.item-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  /* border-bottom: 1px dashed #e2e8f0; */
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.remove-btn span {
+  font-size: 18px;
+}
+
+.policies {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.policies-btn {
+  margin-right: 8px;
+  vertical-align: middle;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+
+}
+
+.policies input[type="checkbox"] {
+  margin-right: 8px;
+  vertical-align: middle;
+  width: 20px;
+  height: 20px;
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  /* opacity: 0; */
+  cursor: pointer;
+}
+
+.policies label a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.form-container {
+  max-width: 500px;
+  margin: 0 auto;
+  /* background: var(--panel); */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 30px;
+}
+#uploadForm {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 15px;
+  /* margin: 20px 0; */
+  border: 3px solid #cbd5e0;
+  border-radius: 6px;
+  border-color:var(--red);
+  background-color: var(--panel);
+
+}
+.heade {
+  text-align: center;
+  margin-top: 70px;
+  margin: 20px;
+}
+
+
+.heade h2{
+  font-size: 60px;
+  margin-bottom: 10px;
+}
+.heade p {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="file"] {
+  width: 75%;
+  padding: 10px;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+button[type="submit"] {
+  width: 100%;
+  background-color:var(--red);
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 25px;
+}
+
+button[type="submit"]:disabled {
+  background-color: #cbd5e0;
+  cursor: not-allowed;
+}
+
+.file-item {
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.progress-container {
+  background: #e2e8f0;
+  border-radius: 4px;
+  height: 8px;
+  overflow: hidden;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.progress-bar {
+  background: #3182ce;
+  height: 100%;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+.status-text {
+  float: right;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+#error-box {
+  background: #fff5f5;
+  color: #e53e3e;
+  padding: 12px;
+  border-radius: 6px;
+  display: none;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+
 @media(max-width:950px) {
   .nav-toggle {
     display: flex
@@ -618,14 +785,16 @@ footer {
   nav.is-open {
     transform: none;
     opacity: 1;
-    pointer-events: auto
+    pointer-events: auto;
+    padding: 0;
   }
 
   nav a {
     width: 100%;
-    padding: 16px 0;
+    padding: 16px 15px;
     border-bottom: 1px solid var(--line);
-    font-size: 14px
+    font-size: 14px;
+    background: var(--bg);
   }
 
   .nav>.btn {
@@ -1284,6 +1453,7 @@ footer {
   padding: 9px 13px;
   border: 1px solid var(--red);
   color: #fff;
+  background-color: var(--red);
   text-decoration: none;
   font-size: 10px;
   font-weight: 800;
@@ -2205,4 +2375,34 @@ body img:hover,
   .how-step {
     min-height: 0;
   }
+}
+
+.upload-form label {
+  font-weight: 500;
+  margin-bottom: 5px;
+  display: block;
+}
+.upload-form input[type="text"],
+.upload-form input[type="email"],
+.upload-form input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.upload-form button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background-color: #e12b2b;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.upload-form button[type="submit"]:hover {
+  background-color: #c41c1c;
 }

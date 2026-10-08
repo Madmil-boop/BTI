@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Player Details & Videos</title>
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+    <div class="heade">
+    <h2>Thank you for your purchase</h2>
+    <p>Please fill out the form below to complete your submission.</p>
+    </div>
+    <div class="form-container">
+
+        <div id="error-box"></div>
+
+        <!-- The interactive form wrapper -->
+        <form id="uploadForm">
+            <label for="name">Your Name (Client):</label>
+            <input type="text" id="name" required placeholder="e.g. Jane Doe">
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" required placeholder="e.g. jane@example.com">
+
+            <label for="playerName">Player Name:</label>
+            <input type="text" id="playerName" required placeholder="e.g. Alex Doe">
+
+            <label for="teamName">Team Name:</label>
+            <input type="text" id="teamName" required placeholder="e.g. Bruins">
+
+            <label for="jerseyNumber">Jersey Number:</label>
+            <input type="text" id="jerseyNumber" required placeholder="e.g. 19">
+
+            <label for="videoFiles">Select Game Videos (Select multiple if needed):</label>
+            <!-- Accepts all standard video formats -->
+            <input type="file" id="videoFiles" multiple accept="video/*" required>
+
+            <!-- Area where active upload progress boxes list out dynamically -->
+            <div id="upload-list"></div>
+
+            <button type="submit" id="submitBtn">Upload Profile & Videos</button>
+        </form>
+    </div>
+
+    <script src="js/upload.js"></script>
+
+</body>
+
+</html>
