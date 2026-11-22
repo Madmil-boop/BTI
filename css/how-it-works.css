@@ -1,0 +1,133 @@
+/* How it works flow */
+
+.how-it-works {
+  padding: 86px 0;
+  border-top: 1px solid #24292e;
+  border-bottom: 1px solid #24292e;
+  background: #0f1215;
+}
+
+.how-wrap {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.how-eyebrow {
+  color: #e12b2b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  margin-bottom: 10px;
+}
+
+.how-it-works h2 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -.025em;
+}
+
+.how-intro {
+  color: #9ca3aa;
+  margin: 14px 0 42px;
+}
+
+.how-flow-block+.how-flow-block {
+  margin-top: 46px;
+  padding-top: 40px;
+  border-top: 1px solid #272c31;
+}
+
+.how-flow-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.how-flow-head h3 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: .08em;
+}
+
+.how-flow-head p {
+  margin: 0;
+  color: #9299a0;
+  font-size: 14px;
+  text-align: right;
+}
+
+.how-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.how-step {
+  min-height: 17px;
+  padding: 20px 18px;
+  background: #15191d;
+  border: 1px solid #30363c;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+}
+
+.how-num {
+  color: #e12b2b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  margin-right: 10px;
+}
+
+.how-step-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .045em;
+  line-height: 1.3;
+}
+
+.how-step p {
+  margin: 9px 0 0;
+  color: #9da4aa;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.how-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e12b2b;
+  font-size: 20px;
+}
+
+@media(max-width:900px) {
+  .how-flow-head {
+    display: block;
+  }
+
+  .how-flow-head p {
+    margin-top: 7px;
+    text-align: left;
+  }
+
+  .how-flow {
+    grid-template-columns: 1fr;
+  }
+
+  .how-arrow {
+    height: 30px;
+    transform: rotate(90deg);
+  }
+
+  .how-step {
+    min-height: 0;
+  }
+}
+

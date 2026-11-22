@@ -1,0 +1,275 @@
+/* About page: stats, experience, collapsible sections */
+
+/* ABOUT EXPERIENCE STATS */
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  margin: 34px 0 8px;
+  background: var(--line);
+  border: 1px solid var(--line)
+}
+
+.about-stat {
+  background: #090b0e;
+  padding: 22px 16px;
+  text-align: center
+}
+
+.about-stat strong {
+  display: block;
+  color: #fff;
+  font-size: 18px;
+  letter-spacing: .7px;
+  margin-bottom: 6px
+}
+
+.about-stat span {
+  display: block;
+  color: #8e969f;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase
+}
+
+@media(max-width:850px) {
+  .about-stats {
+    grid-template-columns: repeat(2, 1fr)
+  }
+}
+
+/* PLAYING + COACHING EXPERIENCE */
+.experience-groups {
+  margin-top: 36px;
+  text-align: center;
+}
+
+.experience-group {
+  margin-top: 28px
+}
+
+.experience-title {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  margin: 0 0 12px
+}
+
+.coaching-experience {
+  padding-top: 6px
+}
+
+.coaching-experience>p {
+  max-width: 900px
+}
+
+.coaching-stats {
+  margin-top: 24px
+}
+
+/* COLLAPSIBLE ABOUT */
+.about-details {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line)
+}
+
+.about-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 25px 0;
+  outline: none
+}
+
+.about-summary::-webkit-details-marker {
+  display: none
+}
+
+.about-summary-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 28px;
+  align-items: center
+}
+
+.about-kicker {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1.7px;
+  margin-bottom: 9px
+}
+
+.about-summary p {
+  margin: 0 !important;
+  max-width: 760px;
+  color: #9ba2aa !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important
+}
+
+.about-open-label {
+  white-space: nowrap;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  border: 1px solid var(--line);
+  padding: 11px 14px
+}
+
+.about-arrow {
+  display: inline-block;
+  margin-left: 7px;
+  transition: transform .2s ease
+}
+
+.about-details[open] .about-arrow {
+  transform: rotate(180deg)
+}
+
+.about-dropdown-body {
+  padding: 8px 0 34px
+}
+
+.about-dropdown-body>h3 {
+  margin-top: 18px !important
+}
+
+@media(max-width:720px) {
+
+  .about-summary-inner {
+    grid-template-columns: 1fr
+  }
+
+  .about-open-label {
+    justify-self: start
+  }
+}
+
+/* COACHING EXPERIENCE UNDER TEACHING IT */
+.teaching-coaching-details {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line)
+}
+
+.teaching-coaching-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 0;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.3px
+}
+
+.teaching-coaching-summary::-webkit-details-marker {
+  display: none
+}
+
+.teaching-coaching-arrow {
+  transition: transform .2s ease
+}
+
+.teaching-coaching-details[open] .teaching-coaching-arrow {
+  transform: rotate(180deg)
+}
+
+
+.teaching-coaching-body {
+  padding: 4px 0 18px
+}
+
+.teaching-coaching-body p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #a3abb3;
+  margin: 0 0 12px
+}
+
+.teaching-coaching-body .about-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 20px
+}
+
+
+/* WHAT PLAYERS AND FAMILIES SAY UNDER TO ANALIZE IT */
+.analyzing-testimonials-details {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line)
+}
+
+.analyzing-testimonials-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 0;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.3px
+}
+
+.analyzing-testimonials-summary::-webkit-details-marker {
+  display: none
+}
+
+.analyzing-testimonials-arrow {
+  transition: transform .2s ease
+}
+
+.analyzing-testimonials-details[open] .analyzing-testimonials-arrow {
+  transform: rotate(180deg)
+}
+
+
+.analyzing-testimonials-body {
+  padding: 4px 0 18px
+}
+
+.analyzing-testimonials-body p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #a3abb3;
+  margin: 0 0 12px
+}
+
+.analyzing-testimonials-body .about-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 20px
+}
+
+
+/* ABOUT SUMMARY — wider text with action below */
+.about-summary-inner {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 16px !important;
+}
+
+.about-summary p {
+  max-width: none !important;
+  width: 100% !important;
+}
+
+.about-open-label {
+  align-self: flex-start !important;
+  margin-top: 2px !important;
+}
+
+
+

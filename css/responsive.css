@@ -1,0 +1,140 @@
+/* Global responsive rules (nav, grids, footer) */
+
+@media(max-width:950px) {
+  .nav-toggle {
+    display: flex
+  }
+
+  nav {
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    padding: 12px 24px;
+    transform: translateY(-8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease
+  }
+
+  nav.is-open {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+    padding: 0;
+  }
+
+  nav a {
+    width: 100%;
+    padding: 16px 15px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    background: var(--bg);
+  }
+
+  .nav>.btn {
+    display: none
+  }
+
+  .nav img {
+    max-width: 190px;
+    height: 50px
+  }
+
+  .navImg {
+    max-width: 190px;
+    height: 50px
+  }
+
+  .triple {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .imgbox {
+    height: auto;
+    max-height: 400px;
+  }
+
+  .imgbox img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .triple,
+  .process-grid,
+  .experience {
+    grid-template-columns: 1fr
+  }
+
+  .cards {
+    grid-template-columns: 1fr 1fr
+  }
+
+  .tile {
+    border-right: 0;
+    border-bottom: 1px solid var(--line)
+  }
+}
+
+@media(max-width:620px) {
+  h1 {
+    font-size: 54px
+  }
+
+  .hero {
+    min-height: 620px
+  }
+
+  .hero>img {
+    object-position: 67% center
+  }
+
+  .cards {
+    grid-template-columns: 1fr
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: flex-start
+  }
+
+  .steps {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px
+  }
+
+  .step:after {
+    display: none
+  }
+
+  .footer {
+    flex-direction: column
+  }
+
+  .footer .middle {
+    text-align: left;
+    margin: 20px 0
+  }
+}
+
+@media(max-width:620px) {
+  .brand {
+    height: 58px
+  }
+
+  .brand img {
+    height: 50px;
+    max-width: 190px
+  }
+}
+

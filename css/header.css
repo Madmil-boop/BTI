@@ -1,0 +1,52 @@
+/* Header, brand and main navigation */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(5, 6, 7, .95);
+  border-bottom: 1px solid #20242a;
+  backdrop-filter: blur(10px)
+}
+
+.nav {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: min(1240px, 94vw);
+  margin: auto
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  margin-right: auto;
+  height: 64px
+}
+
+.brand img {
+  display: block;
+  width: auto;
+  height: 58px;
+  max-width: 230px;
+  object-fit: contain
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase
+}
+
+nav a:hover {
+  color: var(--red)
+}
+
+nav a.active {
+  color: var(--red)
+}
+

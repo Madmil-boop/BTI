@@ -1,0 +1,252 @@
+/* Home journey tiles and their dropdowns */
+
+/* Keep the three journey cards aligned and give the intro copy more breathing room */
+@media(min-width:851px) {
+  .tiles {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    align-items: stretch !important;
+  }
+
+  .tiles>.tile {
+    height: 100% !important;
+  }
+
+  .tiles>.tile>.tilecopy {
+    min-height: 300px !important;
+    height: 100% !important;
+    display: grid !important;
+    grid-template-rows: minmax(0, 1fr) 64px !important;
+  }
+
+  .tiles>.tile>.tilecopy>.row {
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .tile.playing .tilecopy>.about-details,
+  .tile.teaching .tilecopy>.teaching-coaching-details,
+  .tile.analyzing .tilecopy>.analyzing-testimonials-details {
+    grid-row: 2 !important;
+    width: 100% !important;
+    height: 64px !important;
+    min-height: 64px !important;
+    margin: 0 !important;
+    align-self: end !important;
+  }
+
+  .tile.playing .tilecopy>.about-details[open],
+  .tile.teaching .tilecopy>.teaching-coaching-details[open],
+  .tile.analyzing .tilecopy>.analyzing-testimonials-details[open] {
+    height: auto !important;
+  }
+}
+
+/* Same divider under all three titles */
+.tile.playing .tilecopy h3,
+.tile.teaching .tilecopy h3,
+.tile.analyzing .tilecopy h3 {
+  padding-bottom: 14px !important;
+  margin-bottom: 16px !important;
+  border-bottom: 1px solid #343a40 !important;
+}
+
+/* ALL THREE dropdowns: same frame, typography and geometry as Explore My Story */
+.tile.playing .tilecopy>.about-details,
+.tile.teaching .tilecopy>.teaching-coaching-details,
+.tile.analyzing .tilecopy>.analyzing-testimonials-details {
+  border: 1px solid #343a40 !important;
+  border-radius: 10px !important;
+  background: #15191d !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.tile.playing .tilecopy>.about-details>summary,
+.tile.teaching .tilecopy>.teaching-coaching-details>summary,
+.tile.analyzing .tilecopy>.analyzing-testimonials-details>summary {
+  width: 100% !important;
+  min-height: 64px !important;
+  height: 64px !important;
+  padding: 0 18px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  cursor: pointer !important;
+  list-style: none !important;
+  color: #fff !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+}
+
+.tile.playing .tilecopy>.about-details>summary::-webkit-details-marker,
+.tile.teaching .tilecopy>.teaching-coaching-details>summary::-webkit-details-marker,
+.tile.analyzing .tilecopy>.analyzing-testimonials-details>summary::-webkit-details-marker {
+  display: none !important;
+}
+
+/* Normalize nested wrappers inside the original first two summaries */
+.tile.playing .about-summary-inner,
+.tile.teaching .teaching-coaching-summary {
+  width: 100% !important;
+  min-height: 64px !important;
+  height: 64px !important;
+  display: flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+
+/* Third dropdown content */
+.analyzing-testimonials-content {
+  padding: 18px !important;
+  background: #111519 !important;
+  border-top: 1px solid #343a40 !important;
+}
+
+/* Avoid About intro colliding with preceding copy */
+.about-section,
+.about-wrap,
+.about-content {
+  position: relative;
+  clear: both;
+}
+
+@media(max-width:850px) {
+  .tiles>.tile>.tilecopy {
+    min-height: 0 !important;
+  }
+
+  .tile.playing .tilecopy>.about-details,
+  .tile.teaching .tilecopy>.teaching-coaching-details,
+  .tile.analyzing .tilecopy>.analyzing-testimonials-details {
+    margin-top: 16px !important;
+  }
+}
+
+
+
+@media(min-width:851px) {
+
+  .tile.playing .tilecopy,
+  .tile.teaching .tilecopy,
+  .tile.analyzing .tilecopy {
+    min-height: 268px !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .tile.playing .playing-preview {
+    margin: 6px 0 0 !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    font-weight: 400 !important;
+    color: #aeb4ba !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+
+  .tile.playing .tilecopy>.about-details,
+  .tile.teaching .tilecopy>.teaching-coaching-details,
+  .tile.analyzing .tilecopy>.analyzing-testimonials-details {
+    margin-top: 10px !important;
+    position: static !important;
+    top: auto !important;
+    height: 64px !important;
+    min-height: 64px !important;
+    flex: 0 0 64px !important;
+  }
+
+  .tile.playing .about-summary,
+  .tile.teaching .teaching-coaching-summary,
+  .tile.analyzing .analyzing-testimonials-summary {
+    height: 64px !important;
+    min-height: 64px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+}
+
+
+
+@media(min-width:851px) {
+  .tile.playing .tilecopy>.about-details {
+    transform: translateY(14px) !important;
+  }
+}
+
+
+
+/* Keep the three buttons aligned, but allow their dropdown content to expand */
+@media(min-width:851px) {
+
+  .tile.playing .tilecopy>.about-details,
+  .tile.teaching .tilecopy>.teaching-coaching-details,
+  .tile.analyzing .tilecopy>.analyzing-testimonials-details {
+    height: auto !important;
+    min-height: 64px !important;
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+  }
+
+  .tile.playing .tilecopy>.about-details {
+    transform: translateY(14px) !important;
+  }
+
+  .tile.playing .about-summary,
+  .tile.teaching .teaching-coaching-summary,
+  .tile.analyzing .analyzing-testimonials-summary {
+    height: 64px !important;
+    min-height: 64px !important;
+  }
+
+  .tile.playing .about-details[open],
+  .tile.teaching .teaching-coaching-details[open],
+  .tile.analyzing .analyzing-testimonials-details[open] {
+    height: auto !important;
+  }
+}
+
+.about-dropdown-body,
+.teaching-coaching-body,
+.analyzing-testimonials-content {
+  overflow: visible !important;
+  padding: 18px !important;
+}
+
+
+
+.analyzing-testimonials-content .bti-added-testimonial {
+  margin-top: 22px;
+}
+
+.analyzing-testimonials-content .bti-added-testimonial .testimonial-quote {
+  margin: 0 0 10px;
+}
+
+
+
+.analyzing-testimonials-content .bti-feedback-card {
+  margin: 0;
+}
+
+.analyzing-testimonials-content .bti-feedback-card+.bti-feedback-card {
+  margin-top: 24px;
+}
+
+.analyzing-testimonials-content .bti-feedback-card .testimonial-quote {
+  margin: 0 0 10px;
+}
+
+
+

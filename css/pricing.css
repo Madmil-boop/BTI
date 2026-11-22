@@ -1,0 +1,137 @@
+/* Pricing cards */
+
+/* BTI PRICING */
+.pricing-label {
+  margin: 30px 0 14px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0 0 18px
+}
+
+.price-card {
+  position: relative;
+  border: 1px solid var(--line);
+  background: #0a0c0f;
+  padding: 20px;
+  min-height: 205px
+}
+
+.price-card-addon {
+  position: relative;
+  border: 1px solid var(--line);
+  background: #0a0c0f;
+  padding: 20px;
+  min-height: 205px
+}
+
+.price-card.addon p {
+  font-size: 12px !important;
+  margin: 5px 0 !important
+}
+
+.price-card.addon small {
+  font-size: 12px !important;
+  margin: 5px 0 !important
+}
+
+
+.price-card.popular {
+  border-color: var(--red)
+}
+
+.price-badge {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: var(--red);
+  color: #fff;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  padding: 5px 7px;
+  border-radius: 3px
+}
+
+.price-card h4 {
+  margin: 0 0 7px !important;
+  color: #fff !important;
+  font-size: 15px !important;
+  letter-spacing: .4px !important;
+  text-transform: none !important
+}
+
+.price {
+  font-size: 28px;
+  font-weight: 900;
+  color: #fff;
+  margin: 5px 0 12px
+}
+
+.price-card p {
+  font-size: 12px !important;
+  margin: 5px 0 !important
+}
+
+.price-card ul {
+  margin: 12px 0 0;
+  padding-left: 18px
+}
+
+.price-card li {
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+  margin: 3px 0
+}
+
+.price-note {
+  border-left: 2px solid var(--red);
+  padding: 12px 15px;
+  margin: 18px 0 6px;
+  background: rgba(255, 255, 255, .02)
+}
+
+.price-note b {
+  color: #fff
+}
+
+.price-action {
+  display: inline-block;
+  margin-top: 13px;
+  padding: 9px 13px;
+  border: 1px solid var(--red);
+  color: #fff;
+  background-color: var(--red);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  text-transform: uppercase
+}
+
+.price-action:hover {
+  background: var(--red)
+}
+
+@media(max-width:850px) {
+  .pricing-grid {
+    grid-template-columns: 1fr
+  }
+
+  .sideways {
+    flex-direction: column;
+  }
+
+  .price-card {
+    min-height: 0
+  }
+}
+

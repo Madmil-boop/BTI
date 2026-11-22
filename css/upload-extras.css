@@ -1,0 +1,74 @@
+/* Extra upload form and instruction link styles */
+
+.upload-form label {
+  font-weight: 500;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.upload-form input[type="text"],
+.upload-form input[type="email"],
+.upload-form input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.upload-form button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background-color: #e12b2b;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.upload-form button[type="submit"]:hover {
+  background-color: #c41c1c;
+}
+
+.instruction-link {
+  /* font-size: 12px; */
+  color: var(--text);
+  margin-bottom: 10px;
+  display: block;
+  background: #1a1a1a;
+  padding: 8px;
+  border-radius: 4px;
+
+}
+
+
+.dialog {
+  border: none;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  width: 35%;
+  max-width: 400px;
+  background-color: var(--panel);
+}
+
+.dialog h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+.dialog p {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.dialog button {
+  background-color: var(--red);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-right: 10px;
+}

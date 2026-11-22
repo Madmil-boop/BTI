@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/redesign.css">
+    <title>Purchase Confirmation | BTI</title>
+
+</head>
+
+<body class="confirmation-page">
+    <header>
+
+        <div class="nav"><a aria-label="BTI" class="brand" href="#home"><img alt="BTI logo"
+                    src="images/image-1.png" /></a>
+            <nav id="primary-nav"><a href="#home">Home</a><a href="#about">About</a><a
+                    href="Services.html">Services</a><a href="#contact">Contact</a><a href="Checkout.html"> <img
+                        alt="Checkout" src="images/shopping-cart.png" class="navImg" /></a></nav><button
+                aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu" class="nav-toggle"
+                id="nav-toggle" type="button"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+    <main class="main-page">
+        <!-- Progress Bar -->
+        <div class="progress-bar-section">
+            <ul class="progress-indicator">
+                <li class="completed">
+                    <span class="bubble"></span>
+                    Checkout
+                </li>
+                <li class="completed">
+                    <span class="bubble"></span>
+                    Pay
+                </li>
+                <li class="active">
+                    <span class="bubble"></span>
+                    Upload Videos
+                </li>
+                <li>
+                    <span class="bubble"></span>
+                    Schedule Analysis
+                </li>
+                <li>
+                    <span class="bubble"></span>
+                    Receive Analysis
+                </li>
+            </ul>
+        </div>
+
+        <!-- Confirmation Content -->
+
+        <div class="confirmation-box">
+            <div class="top">
+
+                <div class="success-icon">
+                    &#10003;
+                </div>
+
+                <p class="success-label">PAYMENT CONFIRMED</p>
+
+                <h1>Purchase Successful!</h1>
+
+                <p>
+                    Thank you for choosing Between The Irons!
+                    Your purchase has been completed successfully.
+                </p>
+
+                <p>
+                    A confirmation email has been sent to
+                    <span class="email-highlight" id="user-email"></span>.
+                </p>
+            </div>
+
+            <div class="next-steps">
+                <h3>What's Next?</h3>
+
+                <ul>
+                    <li>Check your email for your purchase confirmation.</li>
+                    <li>Follow the instructions to upload your game videos.</li>
+                    <li>Once your videos are uploaded, you can schedule your analysis.</li>
+                    <li>We'll notify you when your analysis is ready.</li>
+                </ul>
+            </div>
+
+            <p>
+                If you don't see your confirmation email, check your spam folder.
+                If you need assistance or your email address is incorrect,
+                contact us at
+                <a href="mailto:info@betweentheirons.com" class="email-highlight">
+                    info@betweentheirons.com
+                </a>.
+            </p>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="confirmation-footer">
+        <div>
+            Questions?
+            <a href="mailto:info@betweentheirons.com">
+                info@betweentheirons.com
+            </a>
+        </div>
+
+        <div>
+            <a href="privacy.html">Privacy Policy</a>
+            &nbsp; · &nbsp;
+            <a href="terms.html">Terms of Service</a>
+        </div>
+    </footer>
+
+</body>
+<script src="js/confirmation.js"></script>
+
+</html>

@@ -4,48 +4,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Upload Player Details & Videos</title>
+    <title>Upload Player Details &amp; Videos</title>
     <link rel="stylesheet" href="css/style.css">
-
+    <link rel="stylesheet" href="css/redesign.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@600&display=swap">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
 </head>
 
-<body>
-    <div class="heade">
-    <h2>Thank you for your purchase</h2>
-    <p>Please fill out the form below to complete your submission.</p>
-    </div>
-    <div class="form-container">
+<body class="upload-page">
 
-        <div id="error-box"></div>
+    <header>
+        <div class="nav"><a aria-label="BTI" class="brand" href="index.html"><img alt="BTI logo"
+                    src="images/image-1.png" /></a>
+            <nav id="primary-nav"><a href="index.html">Home</a><a href="index.html#about">About</a><a
+                    href="Services.html">Services</a><a href="Services.html#contact">Contact</a><a
+                    href="Checkout.html"><img alt="Checkout" src="images/shopping-cart.png" class="navImg" /></a></nav>
+            <button aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu" class="nav-toggle"
+                id="nav-toggle" type="button"><span></span><span></span><span></span></button>
+        </div>
+    </header>
 
-        <!-- The interactive form wrapper -->
-        <form id="uploadForm">
-            <label for="name">Your Name (Client):</label>
-            <input type="text" id="name" required placeholder="e.g. Jane Doe">
+    <main class="main-page">
+        <div class="progress-bar-section">
+            <ul class="progress-indicator">
+                <li class="completed">
+                    <span class="bubble"></span>
+                    Checkout
+                </li>
+                <li class="completed">
+                    <span class="bubble"></span>
+                    Pay
+                </li>
+                <li class="active">
+                    <span class="bubble"></span>
+                    Upload Videos
+                </li>
+                <li>
+                    <span class="bubble"></span>
+                    Schedule Analysis
+                </li>
+                <li>
+                    <span class="bubble"></span>
+                    Receive Analysis
+                </li>
+            </ul>
+        </div>
 
-            <label for="email">Email Address:</label>
-            <input type="email" id="email" required placeholder="e.g. jane@example.com">
+        <div class="page-wide">
 
-            <label for="playerName">Player Name:</label>
-            <input type="text" id="playerName" required placeholder="e.g. Alex Doe">
+            <section class="form-card">
+                <div>
+                    <a class="back-link" href="Checkout.html">&larr; Back</a>
+                    <h1>Upload Your Videos</h1>
+                </div>
 
-            <label for="teamName">Team Name:</label>
-            <input type="text" id="teamName" required placeholder="e.g. Bruins">
+                <div class="form-container">
 
-            <label for="jerseyNumber">Jersey Number:</label>
-            <input type="text" id="jerseyNumber" required placeholder="e.g. 19">
+                    <div id="error-box"></div>
 
-            <label for="videoFiles">Select Game Videos (Select multiple if needed):</label>
-            <!-- Accepts all standard video formats -->
-            <input type="file" id="videoFiles" multiple accept="video/*" required>
+                    <!-- The interactive form wrapper -->
+                    <form id="uploadForm">
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="name">Your Name:</label>
+                                <input type="text" id="name" required placeholder="e.g. Jane Doe">
+                            </div>
+                            <div class="field">
+                                <label for="email">Email Address:</label>
+                                <input type="email" id="email" required placeholder="e.g. jane@example.com">
+                            </div>
+                        </div>
 
-            <!-- Area where active upload progress boxes list out dynamically -->
-            <div id="upload-list"></div>
+                        <div class="field">
+                            <label for="playerName">Player Name:</label>
+                            <input type="text" id="playerName" required placeholder="e.g. Alex Doe">
+                        </div>
 
-            <button type="submit" id="submitBtn">Upload Profile & Videos</button>
-        </form>
-    </div>
+                        <div class="form-row">
+                            <div class="field field-wide">
+                                <label for="teamName">Team Name:</label>
+                                <input type="text" id="teamName" required placeholder="e.g. Bruins">
+                            </div>
+                            <div class="field field-narrow">
+                                <label for="jerseyNumber">Jersey Number:</label>
+                                <input type="text" id="jerseyNumber" inputmode="numeric" pattern="[0-9]{1,3}"
+                                    maxlength="3" required placeholder="e.g. 19">
+                            </div>
+                        </div>
+                        <p class="label-note label-note-wide">*If you are submitting videos for multiple teams or
+                            different jersey numbers, please submit a separate form for each.</p>
 
+                        <div class="field">
+                            <label for="videoFiles">Select Game Videos (Select multiple if needed):</label>
+                            <input type="file" id="videoFiles" multiple accept="video/*" required>
+                            <p class="label-note">*Please see Upload Information for supported formats and
+                                requirements.</p>
+                        </div>
+
+                        <!-- Area where active upload progress boxes list out dynamically -->
+                        <div id="upload-list"></div>
+
+                        <button type="submit" id="submitBtn">Upload Profile &amp; Videos</button>
+                    </form>
+                </div>
+            </section>
+
+            <aside class="info-card" aria-labelledby="info-heading">
+                <h2 id="info-heading">Upload Information</h2>
+                <ul>
+                    <li>Only upload full-length game videos if you have purchased <a
+                            href="Services.html#shift-extraction">Shift/Clip Extraction</a> add-on.</li>
+                    <li>Support for video formats: MP4, MOV, AVI (max 2GB each)</li>
+                    <li>Click Upload Information to see recommended video uploads</li>
+                </ul>
+                <a href="Instructions.html" class="instruction-link" target="_blank" rel="noopener">Click here for
+                    Upload Information</a>
+            </aside>
+
+        </div>
+        <dialog id="popup">
+            <h2>Did you clip your videos before uploading?</h2>
+            <p>If you did not purchase the Shift/Clip Extraction add-on,
+                 please clip your videos to the relevant plays before uploading.</p>
+            <button type="button" id="confirmBtn">Yes, Upload</button>
+            <button type="button" id="cancelBtn">Cancel</button>
+        </dialog>
+    </main>
+
+
+    <footer class="site-footer">
+        <span>Questions? <a href="mailto:info@betweentheirons.com">info@betweentheirons.com</a></span>
+        <span><a href="terms.html">Terms of Service</a> &nbsp;/&nbsp; <a href="privacy.html">Privacy Policy</a></span>
+    </footer>
+
+    <script src="js/script.js"></script>
     <script src="js/upload.js"></script>
 
 </body>

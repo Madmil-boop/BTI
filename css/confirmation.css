@@ -1,0 +1,150 @@
+/* Confirmation Content */
+.confirmation-container {
+    width: 90%;
+    max-width: 700px;
+    margin: 20px auto 90px;
+    flex: 1;
+}
+
+.back-link {
+    display: inline-block;
+    color: #aab0c0;
+    text-decoration: none;
+    margin-bottom: 20px;
+}
+
+.back-link:hover {
+    color: #ff4626;
+}
+
+.confirmation-box {
+    background: #1b1d25;
+    border: 1px solid #343640;
+    padding: 55px 45px;
+    text-align: center;
+    border-radius: 5px;
+}
+.confirmation-box .top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+}
+
+.success-icon {
+    width: 75px;
+    height: 75px;
+    border: 3px solid #ff4626;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    color: #ff4626;
+    font-size: 42px;
+    font-weight: bold;
+}
+
+.confirmation-box h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.confirmation-box .success-label {
+    color: #ff4626;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.confirmation-box p {
+    color: #c3c6d0;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.email-highlight {
+    color: #ff4626;
+    font-weight: bold;
+}
+
+.next-steps {
+    text-align: left;
+    border-top: 1px solid #393b45;
+    margin-top: 30px;
+    padding-top: 25px;
+}
+
+.next-steps h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.next-steps ul {
+    color: #c3c6d0;
+    line-height: 2;
+    padding-left: 22px;
+}
+
+.confirmation-button {
+    display: inline-block;
+    background: #ff4626;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 16px 35px;
+    margin-top: 25px;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+
+.confirmation-button:hover {
+    background: #df351a;
+}
+
+/* Footer */
+.confirmation-footer {
+    border-top: 1px solid #30313a;
+    padding: 25px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #aab0c0;
+    font-size: 14px;
+}
+
+.confirmation-footer a {
+    color: #ff4626;
+}
+
+@media (max-width: 650px) {
+    .confirmation-header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .confirmation-nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .progress-indicator li {
+        font-size: 9px;
+    }
+
+    .confirmation-box {
+        padding: 35px 20px;
+    }
+
+    .confirmation-box h1 {
+        font-size: 25px;
+    }
+
+    .confirmation-footer {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}

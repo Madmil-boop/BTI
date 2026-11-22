@@ -1,0 +1,72 @@
+/* Image crops and hover effects */
+
+/* Reposition selected images so the full head stays in frame */
+.tile.analyzing img {
+  object-position: center 22% !important;
+}
+
+.visual-main img {
+  object-position: center 15% !important;
+}
+
+
+
+/* BUILT FROM REAL GAME EXPERIENCE — move the actual image crop down */
+.visual-stack .visual-side:nth-child(2) img {
+  object-position: center 18% !important;
+}
+
+
+
+/* Refined BTI image interaction:
+   calm color by default, noticeably richer on hover.
+*/
+
+/* Supporting photos */
+body img {
+  filter: saturate(72%) brightness(.91) contrast(1.04);
+  opacity: .96;
+  transition:
+    filter .38s ease,
+    opacity .38s ease,
+    transform .38s ease;
+}
+
+/* More noticeable cursor interaction */
+body img:hover,
+*:hover>img {
+  filter: saturate(108%) brightness(1.02) contrast(1.02);
+  opacity: 1;
+  transform: scale(1.025);
+}
+
+/* Prevent the slight zoom from spilling outside image containers */
+.tile,
+.visual-main,
+.visual-side,
+.service-detail,
+.about,
+.testimonial {
+  overflow: hidden;
+}
+
+/* Hero stays fully original */
+.hero img,
+.hero:hover img {
+  filter: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Branding stays untouched */
+.logo img,
+.logo:hover img,
+.brand img,
+.brand:hover img {
+  filter: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+
+

@@ -1,0 +1,80 @@
+/* Contact section */
+
+.contact-email {
+  margin-top: 16px
+}
+
+.contact-email a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color .2s ease
+}
+
+.contact-email a:hover {
+  color: var(--red)
+}
+
+
+
+.bti-contact-section {
+  padding: 88px 20px;
+  text-align: center;
+  background: #111417;
+  border-top: 1px solid #252a30;
+}
+
+.bti-contact-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.bti-contact-section h2 {
+  margin: 8px 0 0;
+}
+
+.bti-contact-lead {
+  max-width: 720px;
+  margin: 18px auto 0;
+  color: #aeb4ba;
+  line-height: 1.7;
+}
+
+.bti-contact-email {
+  display: inline-block;
+  margin-top: 22px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.bti-contact-email:hover {
+  color: var(--red);
+}
+
+.bti-contact-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+@media(max-width:640px) {
+  .bti-contact-section {
+    padding: 68px 18px
+  }
+
+  .bti-contact-actions {
+    flex-direction: column;
+    align-items: stretch
+  }
+
+  .bti-contact-actions .btn {
+    width: 100%
+  }
+}
+
+
+

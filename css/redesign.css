@@ -1,0 +1,452 @@
+/* BTI checkout + upload form redesign, written against your existing
+   classes and ids. Load after css/style.css (or replace the old rules for
+   .progress-indicator, .checkout-container, .form-container, etc.).
+   Rules are scoped to body.checkout-page / body.upload-page. */
+
+.checkout-page, .upload-page, .confirmation-page {
+  --panel: #1a1c22;
+  --panel-border: #2f333c;
+  --line: #2a2a2e;
+  --line-strong: #3a3a40;
+  --text: #f4f4f5;
+  --text-soft: #c4c4ca;
+  --muted: #8c8c93;
+  --accent: #e5321a;
+  --accent-btn: #ff4a1c;
+  --note: #a9b7cc;
+  --field-bg: #23262e;
+  --field-border: #dfe6ee;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #0d0d0f;
+  color: var(--text);
+}
+
+/* ---------- Page frame ---------- */
+.checkout-page .main-page,
+.upload-page .main-page,
+.confirmation-page .main-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 48px 24px 64px;
+  box-sizing: border-box;
+}
+.checkout-page .page-narrow {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.upload-page .page-wide {
+  width: 100%;
+  max-width: 1040px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+.back-link {
+  align-self: flex-start;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #a3a9b8;
+}
+.back-link:hover { color: #fff; }
+
+/* ---------- Progress bar (.progress-indicator) ---------- */
+.checkout-page .progress-bar-section,
+.upload-page .progress-bar-section,
+.confirmation-page .progress-bar-section { width: 100%; max-width: 760px; margin: 0; padding: 0; }
+
+.checkout-page .progress-indicator,
+.upload-page .progress-indicator,
+.confirmation-page .progress-indicator {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.checkout-page .progress-indicator li,
+.upload-page .progress-indicator li,
+.confirmation-page .progress-indicator li {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  font-family: "Barlow", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #8a91a3;
+}
+/* line joining each step to the previous one */
+.checkout-page .progress-indicator li:not(:first-child)::before,
+.upload-page .progress-indicator li:not(:first-child)::before,
+.confirmation-page .progress-indicator li:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: -50%;
+  width: 100%;
+  height: 3px;
+  background: #2b3040;
+}
+.checkout-page .progress-indicator li .bubble,
+.upload-page .progress-indicator li .bubble,
+.confirmation-page .progress-indicator li .bubble {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #2b3040;
+}
+.checkout-page .progress-indicator li.completed,
+.upload-page .progress-indicator li.completed,
+.confirmation-page .progress-indicator li.completed { color: var(--text); }
+.checkout-page .progress-indicator li.completed .bubble,
+.upload-page .progress-indicator li.completed .bubble,
+.confirmation-page .progress-indicator li.completed .bubble,
+.checkout-page .progress-indicator li.active .bubble,
+.upload-page .progress-indicator li.active .bubble,
+.confirmation-page .progress-indicator li.active .bubble { background: var(--accent); }
+.checkout-page .progress-indicator li.completed::before,
+.upload-page .progress-indicator li.completed::before,
+.confirmation-page .progress-indicator li.completed::before,
+.checkout-page .progress-indicator li.active::before,
+.upload-page .progress-indicator li.active::before,
+.confirmation-page .progress-indicator li.active::before { background: var(--accent) !important; }
+.checkout-page .progress-indicator li.active,
+.upload-page .progress-indicator li.active,
+.confirmation-page .progress-indicator li.active { color: #ff6a4d; }
+.checkout-page .progress-indicator li.active .bubble,
+.upload-page .progress-indicator li.active .bubble,
+.confirmation-page .progress-indicator li.active .bubble { box-shadow: 0 0 0 5px rgba(232, 57, 29, .25); }
+
+/* =====================================================
+   CHECKOUT  (.checkout-container)
+   ===================================================== */
+/* .checkout-page .checkout-container {
+  width: 100%;
+  margin: 0;
+  padding: 32px;
+  box-sizing: border-box;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-family: "Archivo", Arial, sans-serif;
+  color: var(--text); 
+} */
+/* .checkout-page .checkout-container h2 {
+  margin: 0 0 20px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.checkout-page .item-wrapper {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+} */
+/* item rows are written into #cart-summary by js/checkout.js */
+/* .checkout-page .cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+}
+.checkout-page .cart-item-name {
+  margin: 0;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+} */
+.checkout-page .cart-item-meta {
+  margin: 6px 0 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.checkout-page .cart-item-meta a { color: var(--muted); }
+.checkout-page .cart-item-price { font-family: "IBM Plex Mono", monospace; font-size: 18px; }
+
+.checkout-page .total-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 0px;
+  padding: 20px 0 28px;
+  border-top: 1px solid var(--text);
+}
+.checkout-page .total-section span:first-child {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.checkout-page #cart-total { font-weight: 800; font-size: 44px; letter-spacing: -.03em; }
+
+.checkout-page .policies {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+.checkout-page #policies-btn {
+  width: 20px; height: 20px; margin: 1px 0 0;
+  flex-shrink: 0; accent-color: var(--accent);
+}
+.checkout-page .policies a { color: #ff6a4d; }
+.checkout-page .policies a:hover { color: #fff; }
+
+.checkout-page #paypal-button-container { min-height: 56px; }
+.checkout-page .error-message { margin-top: 16px; font-size: 14px; line-height: 1.5; color: #ff8a73; }
+.checkout-page .error-message:empty { display: none; }
+
+/* =====================================================
+   UPLOAD FORM  (.form-container, #uploadForm)
+   ===================================================== */
+.upload-page .form-card,
+.upload-page .info-card {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+  padding: 32px;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+}
+.upload-page .form-card { flex: 2 1 520px; display: flex; flex-direction: column; gap: 24px; }
+.upload-page .info-card { flex: 1 1 280px; padding: 28px; }
+.upload-page .form-card h1 { margin: 12px 0 0; font-size: 30px; color: #fff; }
+.upload-page .info-card h2 { margin: 0; font-size: 22px; color: #fff; }
+
+.upload-page .form-container {
+  width: 100%; max-width: none; margin: 0; padding: 0;
+  background: none; border: 0; box-shadow: none;
+}
+.upload-page #uploadForm { display: flex; flex-direction: column; gap: 24px; }
+.upload-page .form-row { display: flex; flex-wrap: wrap; gap: 20px; }
+.upload-page .field { flex: 1 1 22px; min-width: 0; }
+.upload-page .field-wide { flex: 2 1 220px; }
+.upload-page .field-narrow { flex: 1 1 140px; }
+
+.upload-page #uploadForm label {
+  display: block; margin: 0 0 8px;
+  font-weight: 700; font-size: 17px; color: #fff;
+}
+.upload-page #uploadForm input[type="text"],
+.upload-page #uploadForm input[type="email"],
+.upload-page #uploadForm input[type="file"] {
+  width: 100%; box-sizing: border-box; margin: 0; padding: 14px 16px;
+  background: var(--field-bg);
+  border: 2px solid var(--panel-border);
+  border-radius: 4px;
+  color: #fff; font-family: inherit; font-size: 16px;
+}
+.upload-page #uploadForm input:focus-visible { outline: 3px solid var(--accent-btn); outline-offset: 2px; }
+.upload-page .label-note { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--note); }
+.upload-page .label-note-wide { margin-top: -8px; }
+
+.upload-page #upload-list { display: flex; flex-direction: column; gap: 10px; }
+.upload-page #upload-list:empty { display: none; }
+.upload-page #error-box { color: #ff8a73; font-size: 14px; line-height: 1.5; margin-bottom: 16px; }
+.upload-page #error-box:empty { display: none; }
+
+.upload-page #submitBtn {
+  width: 100%; height: 56px; border: none; border-radius: 4px;
+  background: var(--accent-btn); color: #fff;
+  font-family: inherit; font-weight: 700; font-size: 18px; cursor: pointer;
+}
+.upload-page #submitBtn:hover { filter: brightness(1.08); }
+.upload-page #submitBtn:disabled { opacity: .55; cursor: not-allowed; }
+.upload-page #submitBtn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.upload-page .info-card ul {
+  margin: 16px 0 0; padding-left: 20px;
+  display: flex; flex-direction: column; gap: 12px;
+  font-size: 15px; line-height: 1.5; color: #d6d9e0;
+}
+.upload-page .instruction-link {
+  display: block; margin-top: 20px; padding: 14px 16px;
+  background: #2f333c; border-radius: 4px;
+  color: #fff; font-size: 16px; text-decoration: none;
+}
+.upload-page .instruction-link:hover { background: #3a3f4a; }
+
+.upload-page .info-card a {
+  color: #f3f2f2;
+  text-decoration: none;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: auto;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+  padding: 24px 48px;
+  border-top: 1px solid var(--line);
+  font-family: "Barlow", Arial, sans-serif; font-size: 14px; color: #a3a9b8;
+}
+.site-footer a { color: #ff6a4d; }
+.site-footer a:hover { color: #fff; }
+
+@media (max-width: 640px) {
+  .checkout-page .checkout-container,
+  .upload-page .form-card, .upload-page .info-card { padding: 22px; }
+  .checkout-page #cart-total { font-size: 36px; }
+  .progress-indicator li { font-size: 10px; letter-spacing: .04em; }
+  .site-footer { padding: 20px; }
+}
+
+
+/* ---------- Cart row using your existing checkout.js classes ---------- */
+.checkout-page .cart-item { column-gap: 16px; }
+.checkout-page .cart-item .item-name {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.checkout-page .cart-item .item-qty {
+  margin-left: 10px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.checkout-page .cart-item .item-price {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--text);
+}
+.checkout-page .remove-btn {
+  padding: 8px;
+  background: none;
+  border: 0;
+  color: var(--muted);   /* buttons default to black text, which is invisible on dark */
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.checkout-page .remove-btn:hover { color: #fff; }
+.checkout-page .remove-btn span { font-size: 18px; color: inherit; }
+
+/* ---------- Progress bubbles: turn off the old line pieces ----------
+   The old .bubble:before / :after rules in progress-bar.css draw light gray
+   line segments across each bubble, which made them look see-through.
+   The connecting line is now drawn by li::before above. */
+.checkout-page .progress-indicator > li .bubble::before,
+.checkout-page .progress-indicator > li .bubble::after,
+.upload-page .progress-indicator > li .bubble::before,
+.upload-page .progress-indicator > li .bubble::after,
+.confirmation-page .progress-indicator > li .bubble::before,
+.confirmation-page .progress-indicator > li .bubble::after {
+  content: none;
+  display: none;
+}
+.checkout-page .progress-indicator > li .bubble,
+.upload-page .progress-indicator > li .bubble,
+.confirmation-page .progress-indicator > li .bubble {
+  margin: 0;
+  border: 0;
+}
+
+/* ---------- Upload progress rows (#upload-list) ---------- */
+.upload-page .file-item {
+  height: auto;
+  margin-top: 0;
+  padding: 14px 16px;
+  background: var(--field-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+.upload-page .file-item .status-text {
+  float: right;
+  margin-left: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #d6d9e0;
+}
+.upload-page .file-item .progress-container {
+  clear: both;
+  height: 6px;
+  margin-top: 10px;
+  border-radius: 3px;
+  background: #3a3f4a;
+  overflow: hidden;
+}
+.upload-page .file-item .progress-bar {
+  height: 100%;
+  background: var(--accent-btn);
+  border-radius: 3px;
+}
+
+
+dialog {
+  border: none;
+  border-radius: 8px;
+  padding: 20px;
+  max-width: 400px;
+  background-color: var(--panel);
+}
+
+dialog h2 {
+  color: var(--text);
+  margin-top: 0;
+  font-size: 20px;
+}
+dialog p {
+  color: var(--text-soft);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+dialog button {
+  background-color: var(--red);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5); /* Dims the page behind the pop-up */
+}

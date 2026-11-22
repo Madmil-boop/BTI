@@ -1,0 +1,104 @@
+/* Services polish and consistent text weights */
+
+/* Subtle polish — original BTI design preserved */
+.service-detail {
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.service-detail:hover {
+  border-color: #383e45;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .12);
+}
+
+.service-detail summary {
+  transition: background .2s ease;
+}
+
+.price-card {
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.price-card:hover {
+  transform: translateY(-2px);
+  border-color: #3b4148;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .20);
+}
+
+.price-card.popular:hover {
+  border-color: var(--red);
+}
+
+.price-action {
+  transition: background .2s ease, transform .2s ease;
+}
+
+.price-action:hover {
+  transform: translateY(-1px);
+}
+
+/* Package typography — one consistent weight for all descriptions */
+.price-card p,
+.price-card ul,
+.price-card li,
+.price-note,
+.price-note span {
+  font-weight: 400 !important;
+}
+
+.price-card p,
+.price-card li {
+  color: #aeb4ba !important;
+}
+
+.price-note {
+  color: #9ca3aa !important;
+  line-height: 1.62;
+}
+
+.price-note span {
+  color: inherit !important;
+}
+
+/* Slightly cleaner spacing without changing the layout */
+.pricing-grid {
+  gap: 14px;
+}
+
+.price-card {
+  padding: 22px;
+}
+
+.price-card ul {
+  margin-top: 13px;
+}
+
+.service-content {
+  padding-bottom: 36px;
+}
+
+@media(max-width:850px) {
+  .price-card {
+    padding: 20px
+  }
+}
+
+
+
+/* Services dropdown body copy: one consistent font weight */
+.service-content p,
+.service-content li,
+.service-content ul,
+.service-content .price-note,
+.service-content .price-note span {
+  font-weight: 400 !important;
+}
+
+.service-content p strong,
+.service-content p b,
+.service-content li strong,
+.service-content li b {
+  font-weight: 400 !important;
+}
+
+
+
