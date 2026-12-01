@@ -3,7 +3,9 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="description" content="Checkout page for BTI">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="social" content="summary_large_image" />
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/redesign.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,9 +56,11 @@
         </div>
 
         <div class="page-narrow">
+            
 
 
             <section class="checkout-container" aria-labelledby="order-heading">
+                
                 <h2 id="order-heading">Order summary</h2>
 
                 <div class="item-wrapper">
@@ -73,11 +77,12 @@
                     <label id="policies-label" for="policies-btn">I agree to the <a href="terms.html">Terms of Service</a> and <a
                             href="privacy.html">Privacy Policy</a>.</label>
                 </div>
+                <div id="error-box" class="error-message"></div>
 
                 <!-- Container for the dynamic PayPal button -->
                 <div id="paypal-button-container"></div>
 
-                <div id="error-box" class="error-message"></div>
+                
             </section>
         </div>
     </main>

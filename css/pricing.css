@@ -10,9 +10,16 @@
   text-transform: uppercase
 }
 
-.pricing-grid {
+#analysis.pricing-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0 0 18px
+}
+
+#highlight-reels.pricing-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
   margin: 0 0 18px
 }
@@ -122,7 +129,7 @@
 }
 
 @media(max-width:850px) {
-  .pricing-grid {
+  #analysis.pricing-grid, #highlight-reels.pricing-grid {
     grid-template-columns: 1fr
   }
 

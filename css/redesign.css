@@ -2,7 +2,12 @@
    classes and ids. Load after css/style.css (or replace the old rules for
    .progress-indicator, .checkout-container, .form-container, etc.).
    Rules are scoped to body.checkout-page / body.upload-page. */
-
+/* .page-wide, .form-card, .form-container, #uploadForm {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+} */
 .checkout-page, .upload-page, .confirmation-page {
   --panel: #1a1c22;
   --panel-border: #2f333c;
@@ -241,7 +246,7 @@
   font-family: Arial, Helvetica, sans-serif;
   color: var(--text);
 }
-.upload-page .form-card { flex: 2 1 520px; display: flex; flex-direction: column; gap: 24px; }
+.upload-page .form-card { flex: 2 1 520px; display: flex; flex-direction: column; gap: 24px; width: 100%; }
 .upload-page .info-card { flex: 1 1 280px; padding: 28px; }
 .upload-page .form-card h1 { margin: 12px 0 0; font-size: 30px; color: #fff; }
 .upload-page .info-card h2 { margin: 0; font-size: 22px; color: #fff; }
@@ -322,7 +327,9 @@
   .progress-indicator li { font-size: 10px; letter-spacing: .04em; }
   .site-footer { padding: 20px; }
 }
-
+.upload-page .page-wide {
+  padding: 0 24px;
+}
 
 /* ---------- Cart row using your existing checkout.js classes ---------- */
 .checkout-page .cart-item { column-gap: 16px; }

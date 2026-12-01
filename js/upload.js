@@ -116,6 +116,12 @@ async function uploadFiles() {
         const file = files[i];
         const fileRowId = `file_row_${i}`;
 
+        const MAX_BYTES = 2 * 1024 * 1024 * 1024; // 2 GB, change to what you need
+        if (file.size > MAX_BYTES) {
+            alert(`${file.name} is too big (max 2 GB).`);
+            return;
+        }
+
         uploadList.insertAdjacentHTML('beforeend', `
             <div class="file-item" id="${fileRowId}">
                 <div>
@@ -140,7 +146,8 @@ async function uploadFiles() {
                 `&playerName=${encodeURIComponent(playerVal)}` +
                 `&team=${encodeURIComponent(teamVal)}` +
                 `&jersey=${encodeURIComponent(jerseyVal)}` +
-                `&filename=${encodeURIComponent(file.name)}`;
+                `&filename=${encodeURIComponent(file.name)}` +
+                `&filesize=${encodeURIComponent(file.size)}` ;
 
             const res = await fetch(workerUrl);
             const data = await res.json().catch(() => ({}));

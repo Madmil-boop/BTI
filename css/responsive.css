@@ -2,10 +2,11 @@
 
 @media(max-width:950px) {
   .nav-toggle {
-    display: flex
+    display: flex;
   }
 
-  nav {
+  /* Only affect the main hamburger navigation */
+  .nav #primary-nav {
     position: fixed;
     top: 72px;
     left: 0;
@@ -20,23 +21,27 @@
     transform: translateY(-8px);
     opacity: 0;
     pointer-events: none;
-    transition: opacity .2s ease, transform .2s ease
+    transition: opacity .2s ease, transform .2s ease;
   }
 
-  nav.is-open {
+  .nav #primary-nav.is-open {
     transform: none;
     opacity: 1;
     pointer-events: auto;
     padding: 0;
   }
 
-  nav a {
+  .nav #primary-nav a {
     width: 100%;
     padding: 16px 15px;
     border-bottom: 1px solid var(--line);
     font-size: 14px;
     background: var(--bg);
   }
+
+  /* Keep the rest of your existing responsive CSS here */
+
+
 
   .nav>.btn {
     display: none

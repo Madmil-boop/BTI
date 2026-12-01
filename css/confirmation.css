@@ -17,6 +17,24 @@
     color: #ff4626;
 }
 
+.back-button-container {
+    display: flex;
+    justify-content: flex-start;
+    text-align: left;
+    align-items: left;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.back-button {
+    background: none;
+    border: none;
+    color: #aab0c0;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
 .confirmation-box {
     background: #1b1d25;
     border: 1px solid #343640;
@@ -147,4 +165,5 @@
         gap: 15px;
         text-align: center;
     }
+
 }

@@ -2,141 +2,424 @@
    Side tabs on the left (one per page), sub-tabs under the active tab that
    jump to sections. Load after css/style.css. Scoped to body.info-page. */
 
+
+/* ==================================================
+   INFO PAGES
+   Privacy Policy, Terms, Refund Policy, Instructions
+   ================================================== */
+
 .info-page {
-  --panel: #1a1c22;
-  --panel-border: #2f333c;
-  --line: #2a2a2e;
-  --text: #f4f4f5;
-  --text-soft: #c4c4ca;
-  --muted: #8c8c93;
-  --accent: #e5321a;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background: #0d0d0f;
-  color: var(--text);
+    --panel: #1a1c22;
+    --panel-border: #2f333c;
+    --line: #2a2a2e;
+    --text: #f4f4f5;
+    --text-soft: #c4c4ca;
+    --muted: #8c8c93;
+    --accent: #e5321a;
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #0d0d0f;
+    color: var(--text);
 }
 
+/* ---------- Main layout ---------- */
+
 .info-main {
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 48px 24px 72px;
-  box-sizing: border-box;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 48px 24px 72px;
+    box-sizing: border-box;
 }
 
 .info-layout {
-  display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
-  align-items: start;
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: start;
 }
 
-/* ---------- Side tabs ---------- */
+/* ==================================================
+   NAVIGATION
+   ================================================== */
+
 .info-tabs {
-  position: sticky;
-  top: 96px;                     /* clears the sticky header */
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 24px 0;
-  z-index: 2;
-  align-items: end;
-}
-.info-tab-group {
-  border: 1px solid var(--line);
-  border-right: 0;
-  border-radius: 8px 0 0 8px;
-  background: #121418;
-}
-.info-tab {
-  display: block;
-  padding: 14px 18px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--muted);
-  text-decoration: none;
-  border-radius: 8px 0 0 8px;
-}
-.info-tab:hover { color: #fff; background: rgba(255, 255, 255, .03); }
+    position: sticky;
+    top: 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    gap: 8px;
+    padding: 24px 0;
+    z-index: 2;
 
-/* the active tab is joined to the content panel */
-.info-tab-group.is-active {
-  margin-right: -1px;            /* covers the panel's left border */
-  background: var(--panel);
-  border-color: var(--panel-border);
-  border-left: 4px solid var(--accent);
+    overflow: visible;
+    scrollbar-width: none;
 }
-.info-tab-group.is-active .info-tab { color: #fff; background: none; }
+
+.info-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+/* Individual tabs */
+
+.info-tab-group {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-right: 0;
+    border-radius: 8px 0 0 8px;
+    background: #121418;
+}
+
+.info-tab {
+    display: block;
+    padding: 14px 18px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+    text-decoration: none;
+    border-radius: 8px 0 0 8px;
+}
+
+.info-tab:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, .03);
+}
+
+/* Active tab */
+
+.info-tab-group.is-active {
+    margin-right: -1px;
+    background: var(--panel);
+    border-color: var(--panel-border);
+    border-left: 4px solid var(--accent);
+}
+
+.info-tab-group.is-active .info-tab {
+    color: #fff;
+    background: none;
+}
+
+/* Subtitles */
 
 .info-subtabs {
-  list-style: none;
-  margin: 0;
-  padding: 0 0 12px 18px;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 12px 18px;
 }
+
 .info-subtabs a {
-  display: block;
-  padding: 8px 12px;
-  border-left: 2px solid var(--panel-border);
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 13px;
-  line-height: 1.4;
-  color: var(--muted);
-  text-decoration: none;
+    display: block;
+    padding: 8px 12px;
+    border-left: 2px solid var(--panel-border);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--muted);
+    text-decoration: none;
 }
-.info-subtabs a:hover { color: #fff; }
-.info-subtabs a.is-current { color: #fff; border-left-color: var(--accent); }
 
-/* ---------- Content panel ---------- */
+.info-subtabs a:hover {
+    color: #fff;
+}
+
+.info-subtabs a.is-current {
+    color: #fff;
+    border-left-color: var(--accent);
+}
+
+/* ==================================================
+   CONTENT PANEL
+   ================================================== */
+
 .info-content {
-  background: var(--panel);
-  border: 1px solid var(--panel-border);
-  border-radius: 0 8px 8px 0;
-  padding: 48px 56px 56px;
-  font-family: Arial, Helvetica, sans-serif;
-  color: var(--text-soft);
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 0 8px 8px 0;
+    padding: 48px 56px 56px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text-soft);
+    min-width: 0;
+    box-sizing: border-box;
 }
+
 .info-content h1 {
-  margin: 0;
-  font-size: clamp(32px, 4vw, 44px);
-  line-height: 1;
-  color: #fff;
+    margin: 0;
+    font-size: clamp(32px, 4vw, 44px);
+    line-height: 1;
+    color: #fff;
 }
-.info-updated { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
-.info-content section { padding-top: 36px; }
+
+.info-updated {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.info-content section {
+    padding-top: 36px;
+}
+
 .info-content h2 {
-  margin: 0 0 12px;
-  font-size: 22px;
-  text-transform: none;
-  color: #fff;
-  scroll-margin-top: 96px;       /* anchors stop below the sticky header */
+    margin: 0 0 12px;
+    font-size: 22px;
+    text-transform: none;
+    color: #fff;
+    scroll-margin-top: 96px;
 }
+
 .info-content p,
-.info-content li { font-size: 15px; line-height: 1.7; }
-.info-content p { margin: 0 0 14px; }
-.info-content ul, .info-content ol { margin: 0 0 14px; padding-left: 22px; }
-.info-content a { color: #ff6a4d; }
-.info-content a:hover { color: #fff; }
-
-/* ---------- Footer ---------- */
-.info-page .site-footer {
-  margin-top: auto;
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-  padding: 24px 48px;
-  border-top: 1px solid var(--line);
-  font-size: 14px; color: #a3a9b8;
+.info-content li {
+    font-size: 15px;
+    line-height: 1.7;
 }
-.info-page .site-footer a { color: #ff6a4d; }
-.info-page .site-footer a:hover { color: #fff; }
 
-/* ---------- Small screens: tabs stack above the text ---------- */
-@media (max-width: 860px) {
-  .info-layout { grid-template-columns: 1fr; }
-  .info-tabs { position: static; padding: 0 0 16px; }
-  .info-tab-group,
-  .info-tab { border-radius: 8px; }
-  .info-tab-group { border-right: 1px solid var(--line); }
-  .info-tab-group.is-active { margin-right: 0; border-right: 1px solid var(--panel-border); }
-  .info-content { border-radius: 8px; padding: 28px 22px 36px; }
-  .info-page .site-footer { padding: 20px; }
+.info-content p {
+    margin: 0 0 14px;
+}
+
+.info-content ul,
+.info-content ol {
+    margin: 0 0 14px;
+    padding-left: 22px;
+}
+
+.info-content a {
+    color: #ff6a4d;
+}
+
+.info-content a:hover {
+    color: #fff;
+}
+
+.info-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 14px;
+}
+.info-content th,
+.info-content td {
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    text-align: left;
+}
+
+.info-content h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    color: #fff;
+}
+
+
+/* ==================================================
+   FOOTER
+   ================================================== */
+
+.info-page .site-footer {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 24px 48px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: #a3a9b8;
+}
+
+.info-page .site-footer a {
+    color: #ff6a4d;
+}
+
+.info-page .site-footer a:hover {
+    color: #fff;
+}
+
+/* ==================================================
+   TABLETS: SIDEWAYS NAVIGATION
+   ================================================== */
+
+@media (max-width: 950px) {
+
+    .info-main {
+        padding: 32px 20px 56px;
+    }
+
+    .info-layout {
+        grid-template-columns: 280px minmax(0, 1fr);
+    }
+
+    .info-tabs {
+        position: static;
+        display: flex;
+        flex-direction: column;
+        align-items: end;
+        gap: 8px;
+        padding: 0 0 16px;
+
+        overflow: visible;
+        scrollbar-width: none;
+    }
+
+    .info-tab-group,
+    .info-tab-group.is-active {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .info-content {
+        border-radius: 0 8px 8px 0;
+        padding: 28px 22px 36px;
+    }
+
+    .info-page .site-footer {
+        padding: 20px;
+    }
+}
+
+/* ==================================================
+   SMALL PHONES: STACKED NAVIGATION
+   ================================================== */
+
+@media (max-width: 650px) {
+
+    .info-main {
+        padding: 24px 16px 40px;
+    }
+
+    /* Stack navigation above content */
+
+    .info-layout {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .info-tabs {
+        position: static;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        width: 100%;
+        padding: 0 0 16px;
+
+        overflow: visible;
+    }
+
+    /* Main navigation tabs */
+
+    .info-tab-group {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        box-sizing: border-box;
+
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #121418;
+
+        overflow: visible;
+    }
+
+    .info-tab {
+        display: block;
+        width: 100%;
+        height: auto;
+        box-sizing: border-box;
+        padding: 14px 18px;
+
+        writing-mode: horizontal-tb;
+        text-orientation: mixed;
+        transform: none;
+
+        white-space: normal;
+        border-radius: 8px;
+    }
+
+    /* Active navigation tab */
+
+    .info-tab-group.is-active {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        margin: 0;
+
+        background: var(--panel);
+        border: 1px solid var(--panel-border);
+        border-left: 4px solid var(--accent);
+        border-radius: 8px;
+    }
+
+    .info-tab-group.is-active .info-tab {
+        color: #fff;
+    }
+
+    /* Subtitles inside active tab */
+
+    .info-subtabs {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        box-sizing: border-box;
+
+        padding: 0 0 12px 18px;
+        margin: 0;
+        list-style: none;
+    }
+
+    .info-subtabs li {
+        width: 100%;
+        height: auto;
+    }
+
+    .info-subtabs a {
+        display: block;
+        width: 100%;
+        height: auto;
+        box-sizing: border-box;
+
+        padding: 8px 12px;
+
+        writing-mode: horizontal-tb;
+        text-orientation: mixed;
+        transform: none;
+
+        white-space: normal;
+        font-size: 13px;
+        border-left: 2px solid var(--panel-border);
+    }
+
+    .info-subtabs a.is-current {
+        color: #fff;
+        border-left-color: var(--accent);
+    }
+
+    /* Content underneath navigation */
+
+    .info-content {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+
+        border-radius: 8px;
+        padding: 28px 22px 36px;
+    }
+
+    .info-content h1 {
+        font-size: 32px;
+    }
+
+    .info-page .site-footer {
+        padding: 20px;
+    }
 }
