@@ -1,9 +1,16 @@
 
+const WORKER_URL = "https://incominguser.vasmarton.workers.dev";
+
 document.addEventListener("DOMContentLoaded", function () {
   renderCheckoutPage();
 });
 
-// Main execution block grouped into a function so we can refresh the view on item deletes
+// Reads the saved cart from the browser
+function getCart() {
+  return JSON.parse(localStorage.getItem('pending_cart')) || [];
+}
+
+// Draws the order summary (runs again after any cart change)
 function renderCheckoutPage() {
   const savedCartData = localStorage.getItem('pending_cart');
   const cartSummary = document.getElementById('cart-summary');
@@ -11,10 +18,10 @@ function renderCheckoutPage() {
   const totalEl = document.getElementById('cart-total');
   const container = document.getElementById('paypal-button-container');
 
-  // 1. If no data or cart array is empty, handle empty state
+  // Empty cart
   if (!savedCartData || savedCartData === "[]") {
     if (cartSummary) cartSummary.innerHTML = "";
-    if (totalEl) totalEl.innerText = "\$0.00";
+    if (totalEl) totalEl.innerText = "$0.00";
     if (container) container.innerHTML = ""; // Hide PayPal if empty
     if (errorBox) {
       errorBox.innerText = "Your cart is empty. Please return to the store and add items.";
@@ -27,226 +34,247 @@ function renderCheckoutPage() {
     const cart = JSON.parse(savedCartData);
     let totalPrice = 0;
 
-    if (cartSummary) cartSummary.innerHTML = "";
+    if (cartSummary) {
+      cartSummary.innerHTML = "";
 
-    // 2. Loop through and build each item with its own explicit trash can button
-    cart.forEach((item, index) => {
-      const priceNum = parseFloat(item.price);
-      const qtyNum = parseInt(item.qty, 10) || 1;
-      const itemTotal = priceNum * qtyNum;
-      totalPrice += itemTotal;
+      cart.forEach((item, index) => {
+        const priceNum = parseFloat(item.price) || 0;
+        const qtyNum = parseInt(item.qty, 10) || 1;
+        const itemTotal = priceNum * qtyNum;
+        totalPrice += itemTotal;
 
-      if (cartSummary) {
-        // We add a specific 'data-index' to the trash can button so JavaScript knows exactly which row it belongs to
-        cartSummary.innerHTML += `
-                    <div class="cart-item" style="display: flex; align-items: stretch; padding: 12px 0; border-top: 1px dashed #e2e8f0; flex-direction: row; gap: 125px;">
-                      <div style="display: grid; align-items: center; gap: 10px;">
-                        <span class="item-name" style="font-weight: 500;">${item.name}</span>
-                        <div>
-                          <div class="item-qty" style="color: #718096; font-size: 13px; margin-left: 5px; display: flex; gap: 0px; flex-wrap: wrap;">
-                            <button class="qty-btn" data-index="${index}" data-action="decrease" style="background: none; border: 1px solid #718096; color: #4a5568; cursor: pointer; font-size: 20px; padding: 0 9px;" title="Decrease Quantity">-</button>
-                            <span style=" border: 1px solid #718096; padding: 5px 9px;">${qtyNum}</span>
-                            <button class="qty-btn" data-index="${index}" data-action="increase" style="background: none; border: 1px solid #718096; color: #4a5568; cursor: pointer; font-size: 20px; padding: 0 9px;" title="Increase Quantity">+</button>
-                          <button class="delete-item-btn" data-index="${index}" style="background: none; border: 1px solid #718096; color: #cbd5e0; cursor: pointer; font-size: 16px; padding: 0 9px;" title="Remove Item">
-                            🗑️
-                          </button>
-                          </div>
-                        </div>  
-                      </div>  
-                      <span class="item-price" style="font-weight: 600;">$${itemTotal.toFixed(2)}</span>
-                    </div>
-                `;
-      }
-    });
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.style.cssText = "display: flex; align-items: stretch; padding: 12px 0; border-top: 1px dashed #e2e8f0; flex-direction: row; gap: 125px;";
+
+        const leftCol = document.createElement("div");
+        leftCol.style.cssText = "display: grid; align-items: center; gap: 10px;";
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "item-name";
+        nameSpan.style.fontWeight = "500";
+        nameSpan.textContent = item.name; // textContent is safe against injected HTML
+
+        const qtyWrapper = document.createElement("div");
+        qtyWrapper.className = "item-qty";
+        qtyWrapper.style.cssText = "color: #718096; font-size: 13px; margin-left: 5px; display: flex; gap: 0px; flex-wrap: wrap;";
+
+        const decBtn = document.createElement("button");
+        decBtn.className = "qty-btn";
+        decBtn.dataset.index = index;
+        decBtn.dataset.action = "decrease";
+        decBtn.style.cssText = "background: none; border: 1px solid #718096; color: #4a5568; cursor: pointer; font-size: 20px; padding: 0 9px;";
+        decBtn.title = "Decrease Quantity";
+        decBtn.textContent = "-";
+
+        const qtySpan = document.createElement("span");
+        qtySpan.style.cssText = "border: 1px solid #718096; padding: 5px 9px;";
+        qtySpan.textContent = qtyNum;
+
+        const incBtn = document.createElement("button");
+        incBtn.className = "qty-btn";
+        incBtn.dataset.index = index;
+        incBtn.dataset.action = "increase";
+        incBtn.style.cssText = "background: none; border: 1px solid #718096; color: #4a5568; cursor: pointer; font-size: 20px; padding: 0 9px;";
+        incBtn.title = "Increase Quantity";
+        incBtn.textContent = "+";
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "delete-item-btn";
+        delBtn.dataset.index = index;
+        delBtn.style.cssText = "background: none; border: 1px solid #718096; color: #cbd5e0; cursor: pointer; font-size: 16px; padding: 0 9px;";
+        delBtn.title = "Remove Item";
+        delBtn.textContent = "🗑️";
+
+        qtyWrapper.append(decBtn, qtySpan, incBtn, delBtn);
+        leftCol.append(nameSpan, qtyWrapper);
+
+        const priceSpan = document.createElement("span");
+        priceSpan.className = "item-price";
+        priceSpan.style.fontWeight = "600";
+        priceSpan.textContent = `$${itemTotal.toFixed(2)}`;
+
+        row.append(leftCol, priceSpan);
+        cartSummary.appendChild(row);
+      });
+    }
 
     if (totalEl) totalEl.innerText = `$${totalPrice.toFixed(2)}`;
     if (errorBox) errorBox.style.display = "none";
 
-    // 3. Setup individual click event detectors for the newborn trash buttons
     setupDeleteButtons();
     setupQtyButtons();
-
-
-    // 4. Fire up the native policy agreement engine with PayPal
-    initPayPalButton(cart, totalPrice, errorBox);
+    initPayPalButton(errorBox);
 
   } catch (e) {
-    console.error("Cart Engine Render Failure:", e);
+    console.error("Cart render failure:", e);
     if (errorBox) {
-      errorBox.innerText = "Error loading cart checkout data: " + e.message;
+      errorBox.innerText = "Error loading your cart. Please return to the store and try again.";
       errorBox.style.display = "block";
     }
   }
 }
 
-// 5. Intercept individual trash button clicks
+// Trash buttons
 function setupDeleteButtons() {
-  const deleteButtons = document.querySelectorAll('.delete-item-btn');
-
-
-  deleteButtons.forEach(button => {
+  document.querySelectorAll('.delete-item-btn').forEach(button => {
     button.addEventListener('click', function (e) {
       e.preventDefault();
-
-      // Read which array index row slot we targeted
-      const targetIndex = parseInt(this.getAttribute('data-index'), 10);
-
-      let cart = JSON.parse(localStorage.getItem('pending_cart')) || [];
-
-      // Remove just that single targeted item element from the array list
-      cart.splice(targetIndex, 1);
-
-      // Save the lighter, updated array back to browser local storage memory
+      const cart = getCart();
+      cart.splice(parseInt(this.dataset.index, 10), 1);
       localStorage.setItem('pending_cart', JSON.stringify(cart));
-
-      // Instantly re-trigger page rendering calculations to update the view without a harsh refresh
       renderCheckoutPage();
     });
   });
 }
 
-//set up qty buttons
+// + and - buttons
 function setupQtyButtons() {
-  const qtyButtons = document.querySelectorAll('.qty-btn');
-  qtyButtons.forEach(button => {
+  document.querySelectorAll('.qty-btn').forEach(button => {
     button.addEventListener('click', function (e) {
       e.preventDefault();
+      const cart = getCart();
+      const item = cart[parseInt(this.dataset.index, 10)];
+      const qty = parseInt(item.qty, 10) || 1; // always treat quantity as a number
 
-      // Read which array index row slot we targeted
-      const targetIndex = parseInt(this.getAttribute('data-index'), 10);
-      const action = this.getAttribute('data-action');
+      item.qty = this.dataset.action === 'increase' ? qty + 1 : Math.max(1, qty - 1);
 
-      let cart = JSON.parse(localStorage.getItem('pending_cart')) || [];
-
-      // Update the quantity of the targeted item
-      if (action === 'increase') {
-        cart[targetIndex].qty += 1;
-      } else if (action === 'decrease') {
-        cart[targetIndex].qty = Math.max(1, cart[targetIndex].qty - 1);
-      }
-
-      // Save the updated array back to browser local storage memory
       localStorage.setItem('pending_cart', JSON.stringify(cart));
-
-      // Instantly re-trigger page rendering calculations to update the view without a harsh refresh
       renderCheckoutPage();
     });
   });
 }
 
-// 6. Initialize PayPal Checkout Engine
-function initPayPalButton(cart, totalPrice, errorBox) {
+// PayPal button
+function initPayPalButton(errorBox) {
   const container = document.getElementById('paypal-button-container');
-  if (container) container.innerHTML = ""; // Wipe container to keep buttons fresh
+  if (container) container.innerHTML = "";
+
+  const policyCheckbox = document.querySelector('#policies-btn');
+  const policiesRow = document.querySelector('.policies');
 
   paypal.Buttons({
     fundingSource: paypal.FUNDING.PAYPAL,
 
-    // 1. Keep your onInit clean to handle the initial disabled state
+    // Button stays disabled until the policies box is ticked
     onInit: function (data, actions) {
-      actions.disable();
+      if (policyCheckbox && policyCheckbox.checked) {
+        actions.enable();
+      } else {
+        actions.disable();
+      }
 
-      const policyCheckbox = document.querySelector('#policies-btn');
       if (policyCheckbox) {
-        policyCheckbox.addEventListener('change', function () {
+        policyCheckbox.onchange = function () {
           if (this.checked) {
             actions.enable();
           } else {
             actions.disable();
           }
-        });
+        };
       }
     },
 
-    // 2. Add the onClick handler to intercept clicks when disabled
     onClick: function (data, actions) {
-      const policyCheckbox = document.querySelector('#policies-btn');
-      const policiesRow = document.querySelector('.policies');
-
       if (policyCheckbox && !policyCheckbox.checked) {
-        policiesRow.animate(
-          [
-            { transform: 'translateX(0)' },
-            { transform: 'translateX(-8px)' },
-            { transform: 'translateX(8px)' },
-            { transform: 'translateX(-8px)' },
-            { transform: 'translateX(8px)' },
-            { transform: 'translateX(0)' }
-          ],
-          { duration: 400, easing: 'cubic-bezier(0.36, 0.07, 0.19, 0.97)' }
-        );
-        document.getElementById('error-box').textContent =
-          'Please agree to the Terms of Service and Privacy Policy.';
+        if (policiesRow) {
+          policiesRow.animate(
+            [
+              { transform: 'translateX(0)' },
+              { transform: 'translateX(-8px)' },
+              { transform: 'translateX(8px)' },
+              { transform: 'translateX(-8px)' },
+              { transform: 'translateX(8px)' },
+              { transform: 'translateX(0)' }
+            ],
+            { duration: 400, easing: 'cubic-bezier(0.36, 0.07, 0.19, 0.97)' }
+          );
+        }
+        if (errorBox) {
+          errorBox.textContent = 'Please agree to the Terms of Service and Privacy Policy.';
+          errorBox.style.display = 'block';
+        }
         return actions.reject();
       }
 
-      document.getElementById('error-box').textContent = '';
+      if (errorBox) {
+        errorBox.textContent = '';
+        errorBox.style.display = 'none';
+      }
       return actions.resolve();
     },
 
+    // Sends only product ids and quantities; the Worker sets the prices
+    createOrder: async function () {
+      const NAME_TO_SLUG = {
+        "Basic Video Analysis": "single-analysis",
+        "Single Analysis": "single-analysis",
+        "3-Analysis Development": "3-analysis-development",
+        "5-Analysis Development": "5-analysis-development",
+        "Player Highlight Reel": "highlight-reel",
+        "Recruitment Reel Package": "recruitment-reel",
+        "Focus Plan": "focus-plan",
+        "Shift Extraction": "shift-extraction"
+      };
 
-    createOrder: function (data, actions) {
-      const paypalItems = cart.map(item => ({
-        name: item.name,
-        unit_amount: { currency_code: "USD", value: parseFloat(item.price).toFixed(2) },
-        quantity: item.qty.toString()
+      const sanitizedCart = getCart().map(item => ({
+        id: item.id || NAME_TO_SLUG[item.name] || item.name,
+        quantity: parseInt(item.qty, 10) || 1
       }));
 
-      return actions.order.create({
-        purchase_units: [{
-          amount: {
-            currency_code: "USD",
-            value: totalPrice.toFixed(2),
-            breakdown: { item_total: { currency_code: "USD", value: totalPrice.toFixed(2) } }
-          },
-          items: paypalItems
-        }]
+      const response = await fetch(`${WORKER_URL}/create-order`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cart: sanitizedCart })
       });
+
+      const orderData = await response.json();
+
+      if (!response.ok || !orderData.id) {
+        console.error("Order creation failed:", orderData);
+        if (errorBox) {
+          errorBox.innerText = "An error occurred while creating the order. Please try again.";
+          errorBox.style.display = "block";
+        }
+        throw new Error("Order creation failed");
+      }
+      return orderData.id;
     },
 
+    onApprove: async function (data) {
+      try {
+        const captureRes = await fetch(`${WORKER_URL}/capture-order`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ orderID: data.orderID })
+        });
 
-    onApprove: function (data, actions) {
-      return actions.order.capture().then(async function (details) {
+        const details = await captureRes.json();
+        const paid = details.status === "COMPLETED" || details.status === "REVIEW";
 
-        // Get customer's email from PayPal
-        const customerEmail = details.payer.email_address;
-
-        // Save email in local storage
-        if (customerEmail) {
-          localStorage.setItem("customerEmail", customerEmail);
+        if (!captureRes.ok || !paid) {
+          throw new Error(details.error || `Server error (${captureRes.status})`);
         }
 
-        // Clear the cart so they don't accidentally pay twice
+        if (details.payerEmail) {
+          localStorage.setItem("customerEmail", details.payerEmail);
+        }
+
+        // Money has been taken, so empty the cart either way
         localStorage.removeItem('pending_cart');
+        let page = "confirmation.html";
+        if (details.status === "REVIEW") page += "?review=1";
+        else if (details.addOnsOnly) page += "?addons=1";
+        window.location.href = page;
 
-        try {
-          // Ask the Worker to verify the payment and email the upload link
-          const res = await fetch(
-            "https://incominguser.vasmarton.workers.dev/order-complete",
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ orderID: data.orderID })
-            }
-          );
-
-          window.location.href = res.ok
-            ? "confirmation.html"
-            : "confirmation.html?problem=1";
-
-        } catch (err) {
-          console.error("order-complete failed:", err);
-          window.location.href = "confirmation.html?problem=1";
-        }
-      });
+      } catch (err) {
+        console.error("Capture failed:", err);
+        window.location.href = "confirmation.html?problem=1";
+      }
     },
-
-
-
-
 
     onError: function (err) {
-      console.error("PayPal Engine Error:", err);
+      console.error("PayPal error:", err);
       if (errorBox) {
         errorBox.innerText = "An error occurred with PayPal checkout. Please try again.";
         errorBox.style.display = "block";

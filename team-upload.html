@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Upload Player Details and Videos for BTI">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Player Details &amp; Videos</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/redesign.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@600&display=swap">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+</head>
+
+<body class="upload-page">
+
+    <header>
+        <div class="nav"><a aria-label="BTI" class="brand" href="index.html"><img alt="BTI logo"
+                    src="images/image-1.png" /></a>
+            <nav id="primary-nav"><a href="index.html">Home</a><a href="index.html#about">About</a><a
+                    href="Services.html">Services</a><a href="Services.html#contact">Contact</a><a
+                    href="Checkout.html"><img alt="Checkout" src="images/shopping-cart.png" class="navImg" /></a></nav>
+            <button aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu" class="nav-toggle"
+                id="nav-toggle" type="button"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <main class="main-page">
+
+        <div class="page-wide">
+
+            <section class="form-card">
+                <div>
+                    <a class="back-link" href="Checkout.html">&larr; Back</a>
+                    <h1>Upload Your Videos</h1>
+                </div>
+
+                <div class="form-container">
+
+                    <div id="error-box"></div>
+
+                    <!-- The interactive form wrapper -->
+                    <form id="uploadForm">
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="name">Your Name:</label>
+                                <input type="text" id="name" required placeholder="e.g. Jane Doe">
+                            </div>
+                            <div class="field">
+                                <label for="email">Email Address:</label>
+                                <input type="email" id="email" required placeholder="e.g. jane@example.com">
+                            </div>
+                        </div>
+
+                            <div class="field field-wide">
+                                <label for="teamName">Team Name:</label>
+                                <input type="text" id="teamName" required placeholder="e.g. Bruins">
+                            </div>
+
+                        <div class="field">
+                            <label for="videoFiles">Select Game Videos (Select multiple if needed):</label>
+                            <input type="file" id="videoFiles" multiple accept="video/*" required>
+                            <p class="label-note">*Please see Upload Information for supported formats and
+                                requirements.</p>
+                        </div>
+
+                        <!-- Area where active upload progress boxes list out dynamically -->
+                        <div id="upload-list"></div>
+
+                        <button type="submit" id="submitBtn">Upload Profile &amp; Videos</button>
+                    </form>
+                </div>
+            </section>
+
+            <aside class="info-card" aria-labelledby="info-heading">
+                <h2 id="info-heading">Upload Information</h2>
+                <ul>
+                    <!-- <li>Only upload full-length game videos if you have purchased <a -->
+                            href="Services.html#shift-extraction">Shift/Clip Extraction</a> add-on.</li>
+                    <li>Support for video formats: MP4, MOV, AVI (max 2GB each)</li>
+                    <li>Click Upload Information to see recommended video uploads</li>
+                </ul>
+                <a href="Instructions.html" class="instruction-link" target="_blank" rel="noopener">Click here for
+                    Upload Information</a>
+            </aside>
+
+        </div>
+    </main>
+
+
+    <footer class="site-footer">
+        <span>Questions? <a href="mailto:info@betweentheirons.com">info@betweentheirons.com</a></span>
+        <span><a href="terms.html">Terms of Service</a> &nbsp;/&nbsp; <a href="privacy.html">Privacy Policy</a></span>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/teamupload.js"></script>
+
+</body>
+
+</html>

@@ -49,7 +49,7 @@
           </p>
         </div>
         <div class="service-details">
-          <details class="service-detail">
+          <details class="service-detail"> //analysis
             <summary>
               <span class="service-icon"><svg aria-hidden="true" viewbox="0 0 48 48">
                   <circle cx="20" cy="20" r="11"></circle>
@@ -89,7 +89,7 @@
                     <li>Individual focus points</li>
                   </ul>
                   <!-- <a class="price-action" href="Checkout.html">Get Started</a> -->
-                  <button class="price-action" data-name="Basic Video Analysis" data-price="99">
+                  <button class="price-action" data-name="Basic Video Analysis" id="single-analysis" data-price="99">
                     Proceed to Checkout
                   </button>
                 </div>
@@ -105,7 +105,8 @@
                     <li>Save $48</li>
                   </ul>
                   <!-- <a class="price-action" href="#contact">Get Started</a> -->
-                  <button class="price-action" data-name="3-Analysis Development" data-price="249">
+                  <button class="price-action" data-name="3-Analysis Development" id="3-analysis-development"
+                    data-price="249">
                     Proceed to Checkout
                   </button>
                 </div>
@@ -122,7 +123,8 @@
                     <li>Save $96</li>
                   </ul>
                   <!-- <a class="price-action" href="#contact">Get Started</a> -->
-                  <button class="price-action" data-name="5-Analysis Development" data-price="399">
+                  <button class="price-action" data-name="5-Analysis Development" id="5-analysis-development"
+                    data-price="399">
                     Proceed to Checkout
                   </button>
                 </div>
@@ -170,7 +172,7 @@
 
             </div>
           </details>
-          <details class="service-detail">
+          <details class="service-detail"> //highlight
             <summary>
               <span class="service-icon"><svg aria-hidden="true" viewbox="0 0 48 48">
                   <path d="M7 18h34v23H7z"></path>
@@ -206,7 +208,7 @@
                     <li>Clean professional editing</li>
                     <li>1 revision</li>
                   </ul>
-                  <button class="price-action" data-name="Player Highlight Reel" data-price="249">
+                  <button class="price-action" data-name="Player Highlight Reel" id="highlight-reel" data-price="249">
                     Proceed to Checkout
                   </button>
                 </div>
@@ -224,7 +226,8 @@
                     <li>2 revision</li>
                   </ul>
                   <!-- <a class="price-action" href="#contact">Get Started</a> -->
-                  <button class="price-action" data-name="Recruitment Reel Package" data-price="349">
+                  <button class="price-action" data-name="Recruitment Reel Package" id="recruitment-reel"
+                    data-price="349">
                     Proceed to Checkout
                   </button>
                 </div>
@@ -271,7 +274,7 @@
               </div>
             </div>
           </details>
-          <details class="service-detail">
+          <details class="service-detail"> //team
             <summary>
               <span class="service-icon"><svg aria-hidden="true" viewbox="0 0 48 48">
                   <circle cx="24" cy="15" r="6"></circle>
@@ -309,7 +312,7 @@
 
                 <div class="price-note">Custom Team Pricing<br />Pricing is tailored to your team’s schedule, workflow
                   and
-                  analysis needs.<br /><a class="price-action" href="#contact">Contact for Team Pricing</a>
+                  analysis needs.<br /><a class="price-action" data-name="Team Analysis" id="team-analysis" href="#contact">Contact for Team Pricing</a>
                 </div>
 
               </div>
@@ -341,7 +344,7 @@
                 Plan</a></div>
           </div>
         </details> -->
-          <details class="service-detail mental">
+          <details class="service-detail"> //mental
             <summary>
               <span class="service-icon">◌</span>
               <span class="service-title"><b>BTI MENTAL COACHING</b><small>Build Your Mindset</small></span>
@@ -352,20 +355,23 @@
               <h3>BTI MENTAL COACHING</h3>
               <div class="sideways">
                 <p>A dedicated mental coaching service designed to complement the hockey and video-analysis side of BTI.
-                <br>The focus will be on helping players develop stronger self-awareness, confidence, focus, preparation
+                  <br>The focus will be on helping players develop stronger self-awareness, confidence, focus,
+                  preparation
                   and consistency in the situations that matter to them.</br>
                 </p>
                 <div class="price-note">Custom Pricing<br />
                   <span style="color:#9299a0">Pricing is tailored to your individual needs and goals.
-                    </span>
-                  <a class="price-action" href="#contact">Contact for Pricing</a>
+                  </span>
+                  <a class="price-action" data-name="Mental Coaching" id="mental-coaching" href="#contact">Contact for Pricing</a>
                 </div>
               </div>
             </div>
-
+          </details>
         </div>
       </div>
-      </div>
+
+
+
     </section>
     <section class="section" id="service">
       <div class="wrap">
@@ -379,7 +385,7 @@
         </div>
         </details>
         <div class="service-details">
-          <details class="addon-detail">
+          <details class="addon-detail"> //focus
             <summary>
               <span class="service-icon"><svg aria-hidden="true" viewbox="0 0 48 48">
                   <rect height="32" rx="2" width="38" x="5" y="6"></rect>
@@ -413,14 +419,14 @@
                     the
                     development areas identified in your analysis</p>
                   <!-- <a class="price-action" href="#contact">Get Started</a> -->
-                  <button class="price-action" data-name="Focus Plan" data-price="39">
+                  <button class="price-action" data-name="Focus Plan" id="focus-plan" data-price="39">
                     Proceed to Checkout
                   </button>
                 </div>
               </div>
             </div>
           </details>
-          <details class="addon-detail">
+          <details class="addon-detail"> //shift
             <summary>
               <span class="service-icon"><svg aria-hidden="true" viewbox="0 0 48 48">
                   <path d="M7 18h34v23H7z"></path>
@@ -442,14 +448,16 @@
                   <h4>Shift Extraction</h4>
                   <div class="price">$50/Game</div>
                   <p>Send us the full game footage and we'll extract the shifts/clips for you.</p>
-                  <button class="price-action" data-name="Shift/Clip Extraction" data-price="50">
+                  <button class="price-action" data-name="Shift/Clip Extraction" id="shift-extraction" data-price="50">
                     Proceed to Checkout
                   </button>
                 </div>
               </div>
-
             </div>
+          </details>
+
         </div>
+      </div>
 
     </section>
     <section class="bti-contact-section" id="contact">
